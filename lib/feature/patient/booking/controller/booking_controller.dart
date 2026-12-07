@@ -255,6 +255,11 @@ class BookingController extends GetxController {
         "workingSlotId": slot.id,
         "consultDate": consultDateString,
         "bookedFor": bookedFor.value,
+        "quote": {
+          "consultFee": doctor.consultFee ?? 0,
+          "patientFee": serviceFee.value,
+          "collectionMode": collectionMode,
+        },
       };
 
       if (bookedFor.value == 'FAMILY') {
@@ -297,6 +302,15 @@ class BookingController extends GetxController {
             rawMsg = errorData['message'].toString();
           }
         } catch (_) {}
+        if (response.statusCode == 409 &&
+            rawMsg.startsWith('Booking price changed') &&
+            doctor.doctorId != null) {
+          await doctorController.getDoctorDetails(
+            doctor.doctorId!,
+            clinicId: doctor.clinicId,
+          );
+          _updateServiceFeeFromClinic();
+        }
         _handleBookingError(rawMsg);
       }
     } catch (e) {

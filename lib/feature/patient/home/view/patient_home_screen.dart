@@ -383,6 +383,9 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
       {'name': 'clinic', 'icon': IconsPath.clinicIcon},
       {'name': 'tunisia', 'icon': IconsPath.tunisia},
       {'name': 'egypt', 'icon': IconsPath.egypt},
+      {'name': 'ambulance', 'icon': IconsPath.ambulanceIcon},
+      {'name': 'pharmacy', 'icon': IconsPath.pharmacy},
+      {'name': 'consultation', 'icon': IconsPath.consultation},
     ];
 
     return SingleChildScrollView(
