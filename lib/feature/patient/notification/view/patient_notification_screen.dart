@@ -19,13 +19,17 @@ class PatientNotificationScreen extends StatefulWidget {
 
 class _PatientNotificationScreenState extends State<PatientNotificationScreen> {
   final ScrollController _scrollController = ScrollController();
-  final PatientNotificationController controller = Get.put(
-    PatientNotificationController(),
-  );
+  late final PatientNotificationController controller;
 
   @override
   void initState() {
     super.initState();
+    if (Get.isRegistered<PatientNotificationController>()) {
+      controller = Get.find<PatientNotificationController>();
+      controller.getNotifications();
+    } else {
+      controller = Get.put(PatientNotificationController());
+    }
     _scrollController.addListener(_onScroll);
   }
 
