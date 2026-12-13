@@ -34,7 +34,6 @@ class ClinicDetailsController extends GetxController {
       final url = '${Urls.baseUrl}/patient/clinics/$clinicId';
 
       debugPrint('Fetching Clinic Details: $url');
-      debugPrint('Token: $token');
 
       final response = await http.get(
         Uri.parse(url),

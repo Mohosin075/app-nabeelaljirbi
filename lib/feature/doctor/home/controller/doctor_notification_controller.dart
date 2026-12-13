@@ -31,7 +31,6 @@ class DoctorNotificationController extends GetxController {
       String url = '${Urls.baseUrl}/notification/doctor?page=$page&limit=10';
 
       debugPrint('Fetching Notifications: $url');
-      debugPrint('Authorization Token: $token');
 
       final response = await http.get(
         Uri.parse(url),

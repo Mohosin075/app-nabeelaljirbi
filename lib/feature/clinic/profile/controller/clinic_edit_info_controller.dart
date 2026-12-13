@@ -359,7 +359,6 @@ class ClinicEditInfoController extends GetxController {
       request.headers.addAll({'Authorization': token});
 
       debugPrint('UPDATING CLINIC INFO: $uri');
-      debugPrint('TOKEN: $token');
 
       // Wrap all fields in a single 'data' field as a JSON string
       final Map<String, dynamic> profileData = {

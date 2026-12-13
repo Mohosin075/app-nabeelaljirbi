@@ -57,7 +57,6 @@ class SplashScreenController extends GetxController {
         }
       }
       String? token = await FirebaseMessaging.instance.getToken();
-      debugPrint("🔥 FCM TOKEN: $token");
     } catch (e) {
       debugPrint("❌ Error getting FCM token: $e");
     }

@@ -43,6 +43,13 @@ class DoctorClinicInfoScreen extends StatelessWidget {
           ),
         ),
         centerTitle: false,
+        actions: [
+          IconButton(
+            tooltip: phaseText('Refresh clinic requests', 'تحديث طلبات العيادة'),
+            onPressed: () => profileController.fetchProfile(),
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -96,12 +103,17 @@ class DoctorClinicInfoScreen extends StatelessWidget {
                     child: Text(phaseText('End relationship', 'إنهاء العلاقة')),
                   ),
                 ),
-              for (final request in requests.where(
-                (request) => request.status == 'PENDING',
-              ))
+              if (requests.isNotEmpty)
+                Text(phaseText('Join requests', 'طلبات الانضمام')),
+              for (final request in requests)
                 ListTile(
                   title: Text(request.clinic?.clinicName ?? ''),
-                  subtitle: Text('pending'.tr),
+                  subtitle: Text(switch (request.status) {
+                    'ACCEPTED' => phaseText('Accepted', 'مقبول'),
+                    'REJECTED' => phaseText('Rejected', 'مرفوض'),
+                    'CANCELLED' => phaseText('Cancelled', 'ملغى'),
+                    _ => 'pending'.tr,
+                  }),
                 ),
 
               if (linked.isEmpty && clinic?.id != null)
