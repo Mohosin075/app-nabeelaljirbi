@@ -317,7 +317,6 @@ class DoctorEditProfileController extends GetxController {
       final String url = '${Urls.baseUrl}/doctor/profile-update';
 
       debugPrint('UPDATING DOCTOR PROFILE: $url');
-      debugPrint('TOKEN: $token');
 
       var request = http.MultipartRequest('PATCH', Uri.parse(url));
       request.headers.addAll({'Authorization': token});

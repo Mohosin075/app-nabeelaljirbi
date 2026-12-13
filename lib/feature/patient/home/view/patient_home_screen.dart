@@ -42,6 +42,9 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
     PatientProfileController(),
   );
   final AiChatController aiChatController = Get.put(AiChatController());
+  final PatientNotificationController notificationController = Get.put(
+    PatientNotificationController(),
+  );
 
   // @override
   // void initState() {
@@ -125,12 +128,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                             height: 22,
                           ),
                           Obx(() {
-                            final notifCtrl =
-                                Get.isRegistered<PatientNotificationController>()
-                                    ? Get.find<PatientNotificationController>()
-                                    : null;
-                            final count = notifCtrl?.notifications.length ?? 0;
-                            if (count > 0) {
+                            if (notificationController.notifications.isNotEmpty) {
                               return Positioned(
                                 top: 8,
                                 right: 8,
@@ -383,6 +381,9 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
       {'name': 'clinic', 'icon': IconsPath.clinicIcon},
       {'name': 'tunisia', 'icon': IconsPath.tunisia},
       {'name': 'egypt', 'icon': IconsPath.egypt},
+      {'name': 'ambulance', 'icon': IconsPath.ambulanceIcon},
+      {'name': 'pharmacy', 'icon': IconsPath.pharmacy},
+      {'name': 'consultation', 'icon': IconsPath.consultation},
     ];
 
     return SingleChildScrollView(
